@@ -1,0 +1,27 @@
+name: Publish UMBRAE Windows build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Assemble and verify zip
+        run: |
+          set -euo pipefail
+          cat parts/part00 parts/part01 parts/part02 > UMBRAE-pc-win64.zip
+          ls -l UMBRAE-pc-win64.zip
+          echo "2d59fd5990eef8e24cbbe4615a754caf  UMBRAE-pc-win64.zip" | md5sum -c -
+      - name: Create release with asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release delete v4.10-windows --yes --cleanup-tag || true
+          gh release create v4.10-windows UMBRAE-pc-win64.zip --title "UMBRAE 4.10 Windows" --notes "Windows PC build of UMBRAE. Download UMBRAE-pc-win64.zip, unzip it, and open UMBRAE.vbs inside the UMBRAE folder. Nothing to install: the Java runtime is bundled. Keyboard and mouse controls."
