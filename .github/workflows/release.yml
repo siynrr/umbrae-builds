@@ -15,7 +15,7 @@ jobs:
       - name: Assemble and verify zip
         run: |
           set -euo pipefail
-          cat parts/part00 parts/part01 parts/part02 > UMBRAE-pc-win64.zip
+          cat "parts/UMBRAE-pc-win64.zip.part00" "parts/UMBRAE-pc-win64.zip.part01" "parts/UMBRAE-pc-win64.zip.part02" > UMBRAE-pc-win64.zip
           ls -l UMBRAE-pc-win64.zip
           echo "2d59fd5990eef8e24cbbe4615a754caf  UMBRAE-pc-win64.zip" | md5sum -c -
       - name: Create release with asset
